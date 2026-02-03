@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Open One Link — Single</title>
+  <meta name="description" content="Open a single link (provided).">
+  <style>
+    body{font-family:Arial,sans-serif;background:#f6f8fb;margin:0;padding:24px;display:flex;align-items:center;justify-content:center;min-height:100vh}
+    .card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.08);max-width:520px;width:100%}
+    h1{margin:0 0 8px;color:#0a66ff;font-size:1.2rem}
+    p{margin:0 0 14px;color:#475569}
+    .link{display:block;padding:12px;border-radius:8px;border:1px solid #e6eef8;background:#fff;color:#0a66ff;text-decoration:none;font-weight:700;margin-bottom:10px}
+    .controls{display:flex;gap:8px}
+    button{flex:1;padding:10px;border-radius:8px;border:none;background:#0a66ff;color:#fff;font-weight:700;cursor:pointer}
+    button.alt{background:#fff;color:#0a66ff;border:1px solid #dbeafe}
+    .note{margin-top:12px;color:#64748b;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="card" role="application" aria-label="Open single link">
+    <h1>Open Link</h1>
+    <p>নিচের লিংকটি নতুন ট্যাবে খুলতে "Open" চাপুন। নিরাপত্তার কারণে নিশ্চিত হয়ে খুলুন।</p>
+
+    <a id="theLink" class="link" href="https://dkwin-30sec-vip-hack.netlify.app/https://dkwin9.com/#/register?invitationCode=765871289896" target="_blank" rel="noopener noreferrer">
+      Open: dkwin-30sec-vip-hack.netlify.app → dkwin9.com (nested)
+    </a>
+
+    <div class="controls" role="region" aria-label="controls">
+      <button id="openBtn">Open</button>
+      <button id="copyBtn" class="alt">Copy URL</button>
+    </div>
+
+    <div class="note">
+      সতর্কীকরণ: ডোমেইনে "hack" আছে — নিশ্চিত না হলে আলাদা ব্রাউজার প্রোফাইল/ইনকগনিটোতে খুলুন।
+    </div>
+  </div>
+
+  <script>
+    const linkEl = document.getElementById('theLink');
+    const openBtn = document.getElementById('openBtn');
+    const copyBtn = document.getElementById('copyBtn');
+
+    openBtn.addEventListener('click', () => {
+      try {
+        window.open(linkEl.href, '_blank', 'noopener,noreferrer');
+      } catch (e) {
+        alert('Open failed — check popup blocker or try copy/paste the URL.');
+      }
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(linkEl.href);
+        alert('URL কপি করা হয়েছে।');
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = linkEl.href;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        alert('URL কপি করা হয়েছে (ফলব্যাক)।');
+      }
+    });
+  </script>
+</body>
+</html>
